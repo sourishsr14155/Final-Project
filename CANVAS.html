@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temple University Canvas - Dashboard</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Times New Roman", Times, serif;
+            background-color: #f4f4f4;
+            color: #000000;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        nav {
+            width: 90px;
+            background-color: #000000;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+
+        .brand {
+            padding: 16px 6px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 15px;
+            background-color: #5900ff;
+            border-bottom: 1px solid #6200ff;
+        }
+
+        nav ul {
+            list-style: none;
+        }
+
+        nav li {
+            padding: 14px 4px;
+            text-align: center;
+            font-size: 13px;
+            cursor: pointer;
+            border-bottom: 1px solid #333333;
+        }
+
+        nav li:hover {
+            background-color: #8c00ff;
+        }
+
+        nav li.active {
+            background-color: #ffffff;
+            color: #8c00ff;
+            font-weight: bold;
+        }
+
+        /* Main Workspace */
+        main {
+            flex: 1;
+            padding: 25px 35px;
+        }
+
+        header {
+            border-bottom: 1px solid #c7cdd1;
+            padding-bottom: 12px;
+            margin-bottom: 22px;
+        }
+
+        header h1 {
+            font-size: 24px;
+            font-weight: normal;
+            color: #2d3b45;
+        }
+
+        /* Dashboard */
+        .dashboard {
+            display: flex;
+            gap: 28px;
+            align-items: flex-start;
+        }
+
+        .grid {
+            flex: 1;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background-color: #ffffff;
+            border: 1px solid #c7cdd1;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .banner {
+            height: 105px;
+        }
+
+        .pink { background-color: #d81b60; }
+        .orange { background-color: #e65100; }
+        .green { background-color: #2e6f40; }
+        .purple { background-color: #5e35b1; }
+        .cherry { background-color: #9e1b34; }
+
+        .card-info {
+            padding: 14px;
+        }
+
+        .card-info h2 {
+            font-size: 15px;
+            margin-bottom: 6px;
+        }
+
+        .card-info p {
+            font-size: 13px;
+            color: #333333;
+            margin-bottom: 3px;
+        }
+
+        /* To-Do Box */
+        aside {
+            width: 250px;
+            background-color: #ffffff;
+            border: 1px solid #c7cdd1;
+            border-radius: 4px;
+            padding: 15px;
+            flex-shrink: 0;
+        }
+
+        aside h3 {
+            font-size: 15px;
+            border-bottom: 1px solid #c7cdd1;
+            padding-bottom: 8px;
+            margin-bottom: 12px;
+        }
+
+        .todo-msg {
+            font-weight: bold;
+            color: #9e1b34;
+            font-size: 14px;
+        }
+
+        /* Standard Boxes */
+        .box {
+            background-color: #ffffff;
+            border: 1px solid #c7cdd1;
+            border-radius: 4px;
+            padding: 20px;
+            max-width: 700px;
+            line-height: 1.6;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #ffffff;
+            border: 1px solid #c7cdd1;
+        }
+
+        th, td {
+            border: 1px solid #c7cdd1;
+            padding: 10px 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #eaecef;
+        }
+
+        /* Calendar */
+        .calendar-box {
+            background-color: #ffffff;
+            border: 1px solid #c7cdd1;
+            padding: 18px;
+        }
+
+        .calendar-box h2 {
+            font-size: 18px;
+            margin-bottom: 14px;
+        }
+
+        .calendar th {
+            text-align: center;
+        }
+
+        .calendar td {
+            height: 80px;
+            width: 14.28%;
+            vertical-align: top;
+            padding: 6px;
+        }
+
+        .today {
+            background-color: #fff3f3;
+            font-weight: bold;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="brand">Temple University Main Campus Phila</div>
+        <ul>
+            <li data-target="account">Account</li>
+            <li class="active" data-target="dashboard">Dashboard</li>
+            <li data-target="courses">Courses</li>
+            <li data-target="calendar">Calendar</li>
+            <li data-target="inbox">Inbox</li>
+            <li data-target="help">Help</li>
+        </ul>
+    </nav>
+
+    <main>
+        <header>
+            <h1 id="heading">Dashboard - Sourish Srivastava (TU ID: 916639401)</h1>
+        </header>
+
+        <!-- Dashboard -->
+        <section id="dashboard" class="tab">
+            <div class="dashboard">
+                <div class="grid">
+                    <div class="card">
+                        <div class="banner pink"></div>
+                        <div class="card-info">
+                            <h2>General Chemistry I 1031</h2>
+                            <p>ST-CHEM-1031</p>
+                            <p>2026 Fall</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="banner orange"></div>
+                        <div class="card-info">
+                            <h2>Intro to Problem Solving and Programming in Python</h2>
+                            <p>ST-CIS-1051</p>
+                            <p>2026 Fall</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="banner green"></div>
+                        <div class="card-info">
+                            <h2>26 F General Chemistry Laboratory I</h2>
+                            <p>ST-CHEM-1033-001</p>
+                            <p>2026 Fall</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="banner purple"></div>
+                        <div class="card-info">
+                            <h2>CST 1001 FYS Section 07 (Hsieh/Farooq) F26</h2>
+                            <p>ST-SCTC-1001-007</p>
+                            <p>2026 Fall</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="banner pink"></div>
+                        <div class="card-info">
+                            <h2>Foundations of Behavioral Neuroscience</h2>
+                            <p>LA-PSY-2501-001</p>
+                            <p>2026 Fall</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="banner orange"></div>
+                        <div class="card-info">
+                            <h2>Introduction to Cybersecurity</h2>
+                            <p>LA-CYHB-2001-001</p>
+                            <p>2026 Fall</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="banner cherry"></div>
+                        <div class="card-info">
+                            <h2>Statistics for Psychology</h2>
+                            <p>LA-PSY-1003-007</p>
+                            <p>2026 Fall</p>
+                        </div>
+                    </div>
+                </div>
+
+                <aside>
+                    <h3>To Do</h3>
+                    <p class="todo-msg">Nothing due — have a good fall break :)</p>
+                </aside>
+            </div>
+        </section>
+
+        <!-- Account -->
+        <section id="account" class="tab hidden">
+            <div class="box">
+                <p><strong>Student Name:</strong> Sourish Srivastava</p>
+                <p><strong>Student ID:</strong> 916639401</p>
+            </div>
+        </section>
+
+        <!-- Courses -->
+        <section id="courses" class="tab hidden">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Course</th>
+                        <th>Code</th>
+                        <th>Term</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>General Chemistry I 1031</td>
+                        <td>ST-CHEM-1031</td>
+                        <td>Fall 2026</td>
+                    </tr>
+                    <tr>
+                        <td>Intro to Problem Solving and Programming in Python</td>
+                        <td>ST-CIS-1051</td>
+                        <td>Fall 2026</td>
+                    </tr>
+                    <tr>
+                        <td>26 F General Chemistry Laboratory I</td>
+                        <td>ST-CHEM-1033-001</td>
+                        <td>Fall 2026</td>
+                    </tr>
+                    <tr>
+                        <td>CST 1001 FYS Section 07 (Hsieh/Farooq) F26</td>
+                        <td>ST-SCTC-1001-007</td>
+                        <td>Fall 2026</td>
+                    </tr>
+                    <tr>
+                        <td>Foundations of Behavioral Neuroscience</td>
+                        <td>LA-PSY-2501-001</td>
+                        <td>Fall 2026</td>
+                    </tr>
+                    <tr>
+                        <td>Introduction to Cybersecurity</td>
+                        <td>LA-CYHB-2001-001</td>
+                        <td>Fall 2026</td>
+                    </tr>
+                    <tr>
+                        <td>Statistics for Psychology</td>
+                        <td>LA-PSY-1003-007</td>
+                        <td>Fall 2026</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Calendar -->
+        <section id="calendar" class="tab hidden">
+            <div class="calendar-box">
+                <h2>December 2026</h2>
+                <table class="calendar">
+                    <thead>
+                        <tr>
+                            <th>Sun</th>
+                            <th>Mon</th>
+                            <th>Tue</th>
+                            <th>Wed</th>
+                            <th>Thu</th>
+                            <th>Fri</th>
+                            <th>Sat</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td></td>
+                            <td></td>
+                            <td>1</td>
+                            <td>2</td>
+                            <td>3</td>
+                            <td>4</td>
+                            <td>5</td>
+                        </tr>
+                        <tr>
+                            <td>6</td>
+                            <td class="today">7</td>
+                            <td>8</td>
+                            <td>9</td>
+                            <td>10</td>
+                            <td>11</td>
+                            <td>12</td>
+                        </tr>
+                        <tr>
+                            <td>13</td>
+                            <td>14</td>
+                            <td>15</td>
+                            <td>16</td>
+                            <td>17</td>
+                            <td>18</td>
+                            <td>19</td>
+                        </tr>
+                        <tr>
+                            <td>20</td>
+                            <td>21</td>
+                            <td>22</td>
+                            <td>23</td>
+                            <td>24</td>
+                            <td>25</td>
+                            <td>26</td>
+                        </tr>
+                        <tr>
+                            <td>27</td>
+                            <td>28</td>
+                            <td>29</td>
+                            <td>30</td>
+                            <td>31</td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Inbox -->
+        <section id="inbox" class="tab hidden">
+            <div class="box">
+                <p>No new messages.</p>
+            </div>
+        </section>
+
+        <!-- Help -->
+        <section id="help" class="tab hidden">
+            <div class="box">
+                <p>Contact: <a href="mailto:help@temple.edu">help@temple.edu</a></p>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const links = document.querySelectorAll("nav li");
+            const tabs = document.querySelectorAll(".tab");
+            const heading = document.getElementById("heading");
+
+            const pageNames = {
+                account: "Account",
+                dashboard: "Dashboard - Sourish Srivastava (TU ID: 916639401)",
+                courses: "All Courses",
+                calendar: "Calendar",
+                inbox: "Inbox",
+                help: "Help"
+            };
+
+            links.forEach(function (link) {
+                link.addEventListener("click", function () {
+                    const target = link.dataset.target;
+
+                    links.forEach(function (item) {
+                        item.classList.remove("active");
+                    });
+                    link.classList.add("active");
+
+                    tabs.forEach(function (tab) {
+                        tab.classList.add("hidden");
+                    });
+                    document.getElementById(target).classList.remove("hidden");
+
+                    heading.textContent = pageNames[target];
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
